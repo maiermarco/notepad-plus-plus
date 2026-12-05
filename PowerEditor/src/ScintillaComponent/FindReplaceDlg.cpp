@@ -1491,7 +1491,7 @@ void FindReplaceDlg::setMonospaceFont()
 		_hComboBoxFont = nullptr;
 	}
 
-	_hComboBoxFont = createFont(L"Courier New", 0, false, _hSelf);
+	_hComboBoxFont = createFont(NppParameters::getInstance().getDlgMonoFontName().c_str(), 0, false, _hSelf);
 	::SendMessage(::GetDlgItem(_hSelf, IDFINDWHAT), WM_SETFONT, reinterpret_cast<WPARAM>(_hComboBoxFont), MAKELPARAM(FALSE, 0));
 }
 

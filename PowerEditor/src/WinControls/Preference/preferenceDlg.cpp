@@ -835,6 +835,43 @@ intptr_t CALLBACK GeneralSubDlg::run_dlgProc(UINT message, WPARAM wParam, LPARAM
 
 			::SendMessage(hFontNameCombo, CB_SETCURSEL, iFontName, 0);
 
+			static constexpr const wchar_t* fontMonoSizes[]{ L"8", L"9", L"10", L"11", L"12", L"14", L"16", L"18", L"20", L"22", L"24" };
+
+			HWND hFontMonoSizeCombo = ::GetDlgItem(_hSelf, IDC_COMBO_DIALOG_MONO_FONT_SIZE);
+			for (const auto& fontMonoSize : fontMonoSizes)
+			{
+				::SendMessage(hFontMonoSizeCombo, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(fontMonoSize));
+			}
+
+			const std::wstring currentFontMonoSize = std::to_wstring(NppParameters::getInstance().getDlgMonoFontSize());
+
+			const auto cbFontMonoSzIdx = ::SendMessage(hFontMonoSizeCombo, CB_FINDSTRINGEXACT, static_cast<WPARAM>(-1), reinterpret_cast<LPARAM>(currentFontMonoSize.c_str()));
+			if (cbFontMonoSzIdx != CB_ERR)
+			{
+				::SendMessage(hFontMonoSizeCombo, CB_SETCURSEL, cbFontMonoSzIdx, 0);
+			}
+
+			//NppParameters& nppParamInst = NppParameters::getInstance();
+			//const std::vector<wstring>& fontlist = nppParamInst.getFontList();
+
+			HWND hFontMonoNameCombo = ::GetDlgItem(_hSelf, IDC_COMBO_DIALOG_MONO_FONT_NAME);
+			for (size_t i = 0, len = fontlist.size(); i < len; ++i)
+			{
+				auto j = ::SendMessage(hFontMonoNameCombo, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(fontlist[i].c_str()));
+				::SendMessage(hFontMonoNameCombo, CB_SETITEMDATA, j, reinterpret_cast<LPARAM>(fontlist[i].c_str()));
+			}
+
+			LRESULT iFontMonoName = 0;
+			iFontMonoName = ::SendMessage(hFontMonoNameCombo, CB_FINDSTRING, 1, reinterpret_cast<LPARAM>(nppParamInst.getNppGUI()._fontDlgMonoName.c_str()));
+
+			if (iFontMonoName == CB_ERR)
+			{
+				nppParamInst.getNppGUI()._fontDlgMonoName = DEFAULT_DLG_MONO_FONT;
+				iFontMonoName = ::SendMessage(hFontMonoNameCombo, CB_FINDSTRING, 1, reinterpret_cast<LPARAM>(nppParamInst.getNppGUI()._fontDlgMonoName.c_str()));
+			}
+
+			::SendMessage(hFontMonoNameCombo, CB_SETCURSEL, iFontMonoName, 0);
+
 			return TRUE;
 		}
 
@@ -944,6 +981,16 @@ intptr_t CALLBACK GeneralSubDlg::run_dlgProc(UINT message, WPARAM wParam, LPARAM
 									return TRUE;
 								}
 
+
+
+
+
+
+
+
+
+
+
 								case IDC_COMBO_DIALOG_FONT_SIZE:
 								{
 									auto* hCombo = reinterpret_cast<HWND>(lParam);
@@ -975,6 +1022,41 @@ intptr_t CALLBACK GeneralSubDlg::run_dlgProc(UINT message, WPARAM wParam, LPARAM
 									auto iFontSel = ::SendMessage(hFontNameCombo, CB_GETCURSEL, 0, 0);
 									auto* fnStr = reinterpret_cast<wchar_t*>(::SendMessage(hFontNameCombo, CB_GETITEMDATA, iFontSel, 0));
 									NppParameters::getInstance().getNppGUI()._fontDlgName = fnStr;
+
+									return TRUE;
+								}
+
+								case IDC_COMBO_DIALOG_MONO_FONT_SIZE:
+								{
+									auto* hMonoCombo = reinterpret_cast<HWND>(lParam);
+
+									const LRESULT idxMono = ::SendMessage(hMonoCombo, CB_GETCURSEL, 0, 0);
+									if (idxMono == CB_ERR)
+									{
+										return TRUE;
+									}
+
+									wchar_t bufferMono[8]{};
+									if (const LRESULT length = ::SendMessage(hMonoCombo, CB_GETLBTEXT, static_cast<WPARAM>(idxMono), reinterpret_cast<LPARAM>(bufferMono));
+										length == CB_ERR)
+									{
+										return TRUE;
+									}
+
+									if (const int fontMonoSize = std::wcstol(bufferMono, nullptr, 10);
+										fontMonoSize > 0)
+									{
+										NppParameters::getInstance().getNppGUI()._fontDlgMonoSize = static_cast<WORD>(fontMonoSize);
+									}
+									return TRUE;
+								}
+
+								case IDC_COMBO_DIALOG_MONO_FONT_NAME:
+								{
+									HWND hFontMonoNameCombo = ::GetDlgItem(_hSelf, IDC_COMBO_DIALOG_MONO_FONT_NAME);
+									auto iFontMonoSel = ::SendMessage(hFontMonoNameCombo, CB_GETCURSEL, 0, 0);
+									auto* fnMonoStr = reinterpret_cast<wchar_t*>(::SendMessage(hFontMonoNameCombo, CB_GETITEMDATA, iFontMonoSel, 0));
+									NppParameters::getInstance().getNppGUI()._fontDlgMonoName = fnMonoStr;
 
 									return TRUE;
 								}

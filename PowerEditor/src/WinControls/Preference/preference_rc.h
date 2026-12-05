@@ -550,3 +550,9 @@
 #define IDC_COMBO_DIALOG_FONT_SIZE                     7167
 #define IDC_STATIC_DIALOG_FONT_NAME                    7168
 #define IDC_COMBO_DIALOG_FONT_NAME                     7169
+
+#define IDC_DIALOG_MONO_FONT_GB_STATIC                 7170
+#define IDC_STATIC_DIALOG_MONO_FONT_SIZE               7171
+#define IDC_COMBO_DIALOG_MONO_FONT_SIZE                7172
+#define IDC_STATIC_DIALOG_MONO_FONT_NAME               7173
+#define IDC_COMBO_DIALOG_MONO_FONT_NAME                7174

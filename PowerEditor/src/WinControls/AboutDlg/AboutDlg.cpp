@@ -784,7 +784,7 @@ void CmdLineArgsDlg::destroyFont() noexcept
 void CmdLineArgsDlg::setFont()
 {
 	destroyFont();
-	_hCmdLineEditFont = createFont(L"Lucida Console", NppParameters::getInstance().getDlgFontSize() + 1, false, _hSelf);
+	_hCmdLineEditFont = createFont(NppParameters::getInstance().getDlgMonoFontName().c_str(), DPIManagerV2::scaleFontForFactor(NppParameters::getInstance().getDlgMonoFontSize()), false, _hSelf);
 
 	if (_hCmdLineEditFont != nullptr)
 	{

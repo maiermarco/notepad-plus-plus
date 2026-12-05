@@ -2138,7 +2138,7 @@ void NppParameters::setFontList(HWND hWnd)
 		::EnumFontFamiliesEx(hDC, &lf, EnumFontFamExProc, reinterpret_cast<LPARAM>(&_fontlist), 0);
 		::ReleaseDC(hWnd, hDC);
 	}
-	_fontlist.push_back(DEFAULT_DLG_FONT);
+	_fontlist.push_back(DEFAULT_DLG_FONT); // return default mono?
 }
 
 bool NppParameters::isInFontList(const std::wstring& fontName2Search) const
@@ -6114,6 +6114,12 @@ void NppParameters::feedGUIParameters(const NppXml::Element& element)
 			_nppGUI._fontDlgSize = static_cast<WORD>(NppXml::uintAttribute(childNode, "size", _nppGUI._fontDlgSize));
 			_nppGUI._fontDlgName = NppXml::attributeW(childNode, "fontName", "MS Shell Dlg");
 		}
+		// <GUIConfig name="DialogMonoFont" size="9" fontName="Consolas" />
+		else if (std::strcmp(nm, "DialogMonoFont") == 0)
+		{
+			_nppGUI._fontDlgMonoSize = static_cast<WORD>(NppXml::uintAttribute(childNode, "size", _nppGUI._fontDlgMonoSize));
+			_nppGUI._fontDlgMonoName = NppXml::attributeW(childNode, "fontName", "Consolas");
+		}
 		// <GUIConfig name="TabBar" dragAndDrop="yes" drawTopBar="yes" drawInactiveTab="yes" reduce="yes" closeButton="yes"
 		// pinButton="yes" showOnlyPinnedButton="no" buttonsOninactiveTabs="no" doubleClick2Close="no"
 		// vertical="no" multiLine="no" hide="no" quitOnEmpty="no" tabCompactLabelLen="0" />
@@ -8061,6 +8067,14 @@ void NppParameters::createXmlTreeFromGUIParams()
 		NppXml::setAttribute(GUIConfigElement, "name", "DialogFont");
 		NppXml::setAttribute(GUIConfigElement, "size", _nppGUI._fontDlgSize);
 		NppXml::setAttribute(GUIConfigElement, "fontName", _nppGUI._fontDlgName);
+	}
+
+	// <GUIConfig name="DialogMonoFont" size="9" fontName="Consolas" />
+	{
+		NppXml::Element GUIConfigElement = NppXml::createChildElement(newGUIRoot, "GUIConfig");
+		NppXml::setAttribute(GUIConfigElement, "name", "DialogMonoFont");
+		NppXml::setAttribute(GUIConfigElement, "size", _nppGUI._fontDlgMonoSize);
+		NppXml::setAttribute(GUIConfigElement, "fontName", _nppGUI._fontDlgMonoName);
 	}
 
 	// <GUIConfig name="Caret" width="1" blinkRate="600" />

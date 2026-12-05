@@ -66,6 +66,7 @@
 #endif
 
 #define DEFAULT_DLG_FONT L"MS Shell Dlg"
+#define DEFAULT_DLG_MONO_FONT L"Consolas"
 
 class NativeLangSpeaker;
 
@@ -897,6 +898,9 @@ struct NppGUI final
 
 	WORD _fontDlgSize = 8;
 	std::wstring _fontDlgName = DEFAULT_DLG_FONT;
+
+	WORD _fontDlgMonoSize = 9;
+	std::wstring _fontDlgMonoName = DEFAULT_DLG_MONO_FONT;
 };
 
 
@@ -1446,6 +1450,14 @@ public:
 
 	[[nodiscard]] const std::wstring& getDlgFontName() const noexcept {
 		return _nppGUI._fontDlgName;
+	}
+
+	[[nodiscard]] WORD getDlgMonoFontSize() const noexcept {
+		return std::clamp<WORD>(_nppGUI._fontDlgMonoSize, 8U, 24U);
+	}
+
+	[[nodiscard]] const std::wstring& getDlgMonoFontName() const noexcept {
+		return _nppGUI._fontDlgMonoName;
 	}
 
 	const char* getWordList(LangType langID, int typeIndex) const {
